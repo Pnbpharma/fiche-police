@@ -258,12 +258,16 @@ small {
     border: 1px solid #ddd;
   }
 }
+.brand-logo { display:block; width:160px; max-width:45%; height:auto; margin:0 auto 16px; object-fit:contain; }
+@media print { .print-logo { display:block; width:85px; height:auto; margin:0 0 8px; } }
+@media screen { .print-logo { display:none; } }
 </style>
 </head>
 
 <body>
 <main>
 
+<img class="brand-logo screen" src="865FA335-07EE-466A-9718-467594CFED08.png" alt="Logo de l’hébergement" width="160">
 <h1>Fiche individuelle de police</h1>
 <p>Individual police registration form</p>
 
@@ -303,11 +307,11 @@ Date de départ / Departure
 <div class="exports">
 
 <button type="submit">
-Enregistrer en PDF / Save PDF
+Exporter PDF et partager / Export PDF and share
 </button>
 
 <button type="button" id="png">
-Enregistrer en image / Save image
+Exporter image et partager / Export image and share
 </button>
 
 </div>
@@ -453,6 +457,7 @@ function createGuest() {
   s.className = 'guest';
 
   s.innerHTML = `
+    <img class="print-logo" src="865FA335-07EE-466A-9718-467594CFED08.png" alt="Logo">
     <h2></h2>
 
     <p class="printdates"></p>
