@@ -1,44 +1,262 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fiche individuelle de police — Antibes</title>
 
 <style>
-*{box-sizing:border-box}
-body{font:16px system-ui;background:#f4f6f8;color:#182b39;margin:0}
-main{max-width:720px;margin:auto;padding:20px}
-section{background:white;border:1px solid #d5dce2;border-radius:12px;padding:18px;margin:14px 0}
-h1{font-size:25px}
-h2{font-size:19px;margin:0 0 12px}
-label{display:block;font-size:14px;margin:10px 0}
-input{display:block;width:100%;min-height:44px;border:1px solid #aab6c0;border-radius:6px;padding:9px;font:inherit;background:white}
-button{font:inherit;padding:12px;border:0;border-radius:8px;background:#24566b;color:white;cursor:pointer;margin:5px 0}
-button.secondary{background:#e5edf1;color:#182b39}
-canvas{width:100%;height:130px;border:1px solid #aab6c0;border-radius:6px;touch-action:none;background:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-small{display:block;line-height:1.5;color:#43535e}
-.printdates,.printvalue{display:none}
-
-@media(max-width:420px){
-.grid{grid-template-columns:1fr}
+* {
+  box-sizing: border-box;
 }
 
-@media print{
-body{background:white}
-main{padding:0;max-width:none}
-button,.screen{display:none!important}
-section{border:0;padding:0}
-.child{break-inside:avoid}
-.guest{break-after:page}
-.guest:last-child{break-after:auto}
-.printdates{display:block}
-.printvalue{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
-input{display:none}
-label{margin:4px 0}
-canvas{height:90px}
-h1{font-size:20px}
+body {
+  font: 16px system-ui, sans-serif;
+  background: #edf3f5;
+  color: #182b39;
+  margin: 0;
+}
+
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 24px 16px;
+}
+
+h1 {
+  font-size: 25px;
+  color: #174c59;
+  margin-bottom: 5px;
+}
+
+h2 {
+  font-size: 19px;
+  color: #174c59;
+  margin: 0 0 15px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+section {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: 0 3px 15px #173b4910;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  margin: 8px 0;
+  min-width: 0;
+}
+
+input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+  border: 1px solid #c5d2d7;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+  background: white;
+  color: #182b39;
+  margin-top: 6px;
+}
+
+input[type="date"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+button {
+  font: inherit;
+  padding: 13px;
+  border: 0;
+  border-radius: 9px;
+  background: #24566b;
+  color: white;
+  cursor: pointer;
+  margin: 6px 0;
+  min-height: 48px;
+}
+
+button.secondary {
+  background: #e5edf1;
+  color: #182b39;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 150px;
+  border: 1px solid #aab6c0;
+  border-radius: 8px;
+  touch-action: none;
+  background: white;
+}
+
+small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #52636d;
+}
+
+.child {
+  background: #f2f6f7;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+#add {
+  width: 100%;
+  background: #e0edf0;
+  color: #174c59;
+  border: 1px dashed #56808a;
+}
+
+.exports {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+}
+
+#png {
+  background: #347b70;
+}
+
+.printdates,
+.printvalue {
+  display: none;
+}
+
+#status {
+  text-align: center;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  section {
+    padding: 16px;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  main {
+    padding: 0;
+    max-width: none;
+  }
+
+  button,
+  .screen,
+  .exports,
+  #status,
+  main > h1,
+  main > p,
+  main > small {
+    display: none !important;
+  }
+
+  section {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .guest {
+    break-after: page;
+    font-size: 12px;
+  }
+
+  .guest:last-child {
+    break-after: auto;
+  }
+
+  .guest h2::before {
+    content: "Fiche individuelle de police — ";
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .printdates,
+  .printvalue {
+    display: block;
+  }
+
+  .printvalue {
+    font-size: 15px;
+    font-weight: 500;
+    padding: 5px 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  input {
+    display: none;
+  }
+
+  canvas {
+    width: 65%;
+    height: auto;
+  }
+
+  .child {
+    break-inside: avoid;
+    background: white;
+    border: 1px solid #ddd;
+  }
 }
 </style>
 </head>
@@ -47,54 +265,73 @@ h1{font-size:20px}
 <main>
 
 <h1>Fiche individuelle de police</h1>
-<p>Individual police registration form · Antibes</p>
+<p>Individual police registration form</p>
 
 <small>
-Voyageurs étrangers uniquement / Foreign guests only.
+Antibes — France<br>
+Voyageurs étrangers uniquement / Foreign guests only.<br>
 À signer à l’arrivée / Sign on arrival.
 </small>
 
-<form id="form">
+<form id="form" autocomplete="off">
 
 <section class="screen">
+
 <h2>Séjour / Stay</h2>
 
-<div class="grid">
-<label>Arrivée / Arrival
+<div class="dates">
+
+<label>
+Date d’arrivée / Arrival
 <input id="arrival" type="date" required>
 </label>
 
-<label>Départ prévu / Expected departure
+<label>
+Date de départ / Departure
 <input id="departure" type="date" required>
 </label>
+
 </div>
 </section>
 
 <div id="guests"></div>
 
 <button type="button" id="add">
-+ Add guest / Ajouter
++ Add guest / Ajouter un voyageur
 </button>
 
+<div class="exports">
+
 <button type="submit">
-Enregistrer en PDF / Save as PDF
+Enregistrer en PDF / Save PDF
 </button>
+
+<button type="button" id="png">
+Enregistrer en image / Save image
+</button>
+
+</div>
+
+<p id="status" role="status"></p>
 
 </form>
 
 <small class="screen">
-Sur iPhone/iPad : agrandissez l’aperçu d’impression,
-puis Partager. Transmettez le PDF à votre hôte
-par un canal sécurisé.
-
+Sur iPhone et iPad, pour le PDF, agrandissez
+l’aperçu d’impression puis utilisez le bouton
+Partager.
 <br><br>
-
-On iPhone/iPad, expand the print preview, then Share.
-Send the PDF securely to your host.
-
+On iPhone and iPad, expand the PDF print preview,
+then tap Share.
 <br><br>
-
-Aucune transmission automatique ni stockage par ce formulaire.
+Transmettez votre document à votre hôte par
+un canal sécurisé.
+<br>
+Send your document securely to your host.
+<br><br>
+Aucune transmission automatique ni stockage
+par ce formulaire.
+<br>
 No automatic upload or storage.
 </small>
 
@@ -102,200 +339,738 @@ No automatic upload or storage.
 
 <script>
 
-const guests=document.querySelector('#guests');
-const add=document.querySelector('#add');
-const form=document.querySelector('#form');
+const guests = document.getElementById('guests');
+const add = document.getElementById('add');
+const form = document.getElementById('form');
+const arrival = document.getElementById('arrival');
+const departure = document.getElementById('departure');
+const status = document.getElementById('status');
 
-const fields=[
-['Nom / Surname','text'],
-['Prénoms / First names','text'],
-['Date de naissance / Date of birth','date'],
-['Lieu de naissance / Place of birth','text'],
-['Nationalité / Nationality','text'],
-['Domicile habituel / Usual address','text'],
-['Téléphone mobile si disponible / Mobile number if available','tel'],
-['Adresse électronique si disponible / Email if available','email']
+const MAX = 4;
+
+/* DATE DU JOUR */
+
+const today = new Date();
+
+const localDate = new Date(
+  today.getTime() -
+  today.getTimezoneOffset() * 60000
+).toISOString().slice(0, 10);
+
+arrival.value = localDate;
+departure.min = localDate;
+
+arrival.addEventListener('change', () => {
+
+  departure.min = arrival.value;
+
+  if (departure.value &&
+      departure.value < arrival.value) {
+    departure.value = '';
+  }
+
+});
+
+/* CHAMPS */
+
+const fields = [
+  ['Nom / Surname', 'text'],
+  ['Prénoms / First names', 'text'],
+  ['Date de naissance / Date of birth', 'date'],
+  ['Lieu de naissance / Place of birth', 'text'],
+  ['Nationalité / Nationality', 'text'],
+  ['Domicile habituel / Usual address', 'text'],
+  ['Téléphone mobile / Mobile number', 'tel'],
+  ['Adresse e-mail / Email address', 'email']
 ];
 
-const notice=
-'CESEDA, art. R.814-1 à R.814-3. Conservation : 6 mois. Communication uniquement à la police ou à la gendarmerie sur demande légale. Droits d’accès et de rectification auprès de l’hôte. / Kept for 6 months; disclosed only to police or gendarmerie upon lawful request. Contact the host for access and correction rights.';
+const notice =
+  'CESEDA, articles R.814-1 à R.814-3. ' +
+  'Conservation : 6 mois. Communication à la police ' +
+  'ou à la gendarmerie sur demande légale. ' +
+  'Droits d’accès et de rectification auprès de l’hôte. ' +
+  '/ Retention: 6 months. Disclosure to police or ' +
+  'gendarmerie upon lawful request. Contact the host ' +
+  'for access and correction rights.';
 
-function renumber(){
+function countGuests() {
 
-[...guests.children].forEach((s,i)=>{
-s.querySelector('h2').textContent=
-`Voyageur / Guest ${i+1}`;
-
-s.querySelector('.remove').hidden=i===0;
-});
-
-add.disabled=guests.children.length>=4;
-add.style.display=add.disabled?'none':'';
-
-}
-
-function create(){
-
-const s=document.createElement('section');
-s.className='guest';
-
-s.innerHTML=
-'<h2></h2>'+
-'<p class="printdates"></p>'+
-'<div class="grid">'+
-fields.map(([l,t])=>
-`<label>${l}
-<input type="${t}" ${t==='tel'||t==='email'?'':'required'}>
-</label>`
-).join('')+
-'</div>'+
-'<div class="children"></div>'+
-'<button type="button" class="secondary childadd">+ Enfant de moins de 15 ans / Child under 15</button>'+
-'<label>Signature (au doigt / with your finger)</label>'+
-'<canvas width="1000" height="260"></canvas>'+
-'<button type="button" class="secondary clear">Effacer / Clear</button> '+
-'<button type="button" class="secondary remove">Supprimer / Remove</button>'+
-'<small>'+notice+'</small>';
-
-guests.append(s);
-
-const c=s.querySelector('canvas');
-const ctx=c.getContext('2d');
-
-ctx.lineWidth=4;
-ctx.lineCap='round';
-
-let drawing=false;
-let ink=false;
-
-function point(e){
-
-let r=c.getBoundingClientRect();
-
-return [
-(e.clientX-r.left)*c.width/r.width,
-(e.clientY-r.top)*c.height/r.height
-];
+  return guests.children.length +
+    guests.querySelectorAll('.child').length;
 
 }
 
-c.addEventListener('pointerdown',e=>{
+function renumber() {
 
-e.preventDefault();
-c.setPointerCapture(e.pointerId);
-drawing=true;
-ctx.beginPath();
-ctx.moveTo(...point(e));
+  [...guests.children].forEach((s, i) => {
 
-});
+    s.querySelector('h2').textContent =
+      'Voyageur / Guest ' + (i + 1);
 
-c.addEventListener('pointermove',e=>{
+    s.querySelector('.remove').hidden = i === 0;
 
-if(!drawing)return;
+  });
 
-ctx.lineTo(...point(e));
-ctx.stroke();
-ink=true;
+  add.disabled = countGuests() >= MAX;
 
-});
-
-for(const ev of [
-'pointerup',
-'pointercancel',
-'lostpointercapture'
-]){
-
-c.addEventListener(ev,()=>drawing=false);
+  guests.querySelectorAll('.childadd')
+    .forEach(b => {
+      b.disabled = countGuests() >= MAX;
+    });
 
 }
 
-s.querySelector('.childadd').onclick=()=>{
+function fieldHTML(label, type) {
 
-const box=document.createElement('div');
-box.className='child';
+  const optional =
+    type === 'tel' || type === 'email';
 
-box.innerHTML=
-'<h3>Enfant accompagné / Accompanied child</h3>'+
-fields.slice(0,5).map(([l,t])=>
-`<label>${l}<input type="${t}" required></label>`
-).join('')+
-'<button type="button" class="secondary">Supprimer / Remove</button>';
+  const max =
+    type === 'date'
+      ? `max="${localDate}"`
+      : '';
 
-box.querySelector('button').onclick=()=>box.remove();
+  return `
+    <label>
+      ${label}
+      <input type="${type}"
+        ${optional ? '' : 'required'}
+        ${max}
+        maxlength="250">
+    </label>
+  `;
 
-s.querySelector('.children').append(box);
+}
+
+/* AJOUT VOYAGEUR */
+
+function createGuest() {
+
+  if (countGuests() >= MAX) return;
+
+  const s = document.createElement('section');
+
+  s.className = 'guest';
+
+  s.innerHTML = `
+    <h2></h2>
+
+    <p class="printdates"></p>
+
+    <div class="grid">
+      ${fields.map(([l,t]) =>
+        fieldHTML(l,t)).join('')}
+    </div>
+
+    <div class="children"></div>
+
+    <button type="button"
+      class="secondary childadd">
+      + Enfant de moins de 15 ans /
+      Child under 15
+    </button>
+
+    <label>
+      Signature au doigt / Finger signature
+    </label>
+
+    <canvas width="1000" height="300"></canvas>
+
+    <button type="button"
+      class="secondary clear">
+      Effacer / Clear
+    </button>
+
+    <button type="button"
+      class="secondary remove">
+      Supprimer / Remove
+    </button>
+
+    <small>${notice}</small>
+  `;
+
+  guests.appendChild(s);
+
+  /* SIGNATURE TACTILE */
+
+  const c = s.querySelector('canvas');
+  const ctx = c.getContext('2d');
+
+  ctx.lineWidth = 5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#172b39';
+  ctx.fillStyle = '#172b39';
+
+  let drawing = false;
+  let ink = false;
+
+  function point(e) {
+
+    const r = c.getBoundingClientRect();
+
+    return [
+      (e.clientX - r.left) * c.width / r.width,
+      (e.clientY - r.top) * c.height / r.height
+    ];
+
+  }
+
+  c.addEventListener('pointerdown', e => {
+
+    e.preventDefault();
+
+    if (drawing) return;
+
+    c.setPointerCapture(e.pointerId);
+
+    drawing = true;
+
+    const [x,y] = point(e);
+
+    ctx.beginPath();
+    ctx.arc(x,y,2.5,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+
+    ink = true;
+
+  });
+
+  c.addEventListener('pointermove', e => {
+
+    if (!drawing) return;
+
+    e.preventDefault();
+
+    ctx.lineTo(...point(e));
+    ctx.stroke();
+
+  });
+
+  [
+    'pointerup',
+    'pointercancel',
+    'lostpointercapture'
+  ].forEach(ev => {
+
+    c.addEventListener(ev, () => {
+      drawing = false;
+    });
+
+  });
+
+  s.querySelector('.clear').onclick = () => {
+
+    ctx.clearRect(0,0,c.width,c.height);
+    ink = false;
+
+  };
+
+  s.signed = () => ink;
+
+  /* AJOUT ENFANT */
+
+  s.querySelector('.childadd').onclick = () => {
+
+    if (countGuests() >= MAX) return;
+
+    const box = document.createElement('div');
+
+    box.className = 'child';
+
+    box.innerHTML = `
+      <h3>
+        Enfant accompagné / Accompanied child
+      </h3>
+
+      <div class="grid">
+        ${fields.slice(0,5).map(([l,t]) =>
+          fieldHTML(l,t)).join('')}
+      </div>
+
+      <button type="button" class="secondary">
+        Supprimer / Remove
+      </button>
+    `;
+
+    box.querySelector('button').onclick = () => {
+
+      box.remove();
+      renumber();
+
+    };
+
+    s.querySelector('.children').appendChild(box);
+
+    renumber();
+
+  };
+
+  s.querySelector('.remove').onclick = () => {
+
+    s.remove();
+    renumber();
+
+  };
+
+  renumber();
+
+}
+
+add.onclick = createGuest;
+
+createGuest();
+
+/* VALIDATION */
+
+function formatDate(value) {
+
+  if (!value) return '—';
+
+  const [y,m,d] = value.split('-');
+
+  return d + '/' + m + '/' + y;
+
+}
+
+function ageAt(birth, date) {
+
+  const b = new Date(birth + 'T12:00:00');
+  const a = new Date(date + 'T12:00:00');
+
+  let age = a.getFullYear() - b.getFullYear();
+
+  if (
+    a.getMonth() < b.getMonth() ||
+    (
+      a.getMonth() === b.getMonth() &&
+      a.getDate() < b.getDate()
+    )
+  ) age--;
+
+  return age;
+
+}
+
+function validate() {
+
+  if (!form.reportValidity()) return false;
+
+  if (departure.value < arrival.value) {
+
+    alert('Vérifiez les dates / Check dates');
+    return false;
+
+  }
+
+  for (const s of guests.children) {
+
+    const birth =
+      s.querySelector('input[type="date"]').value;
+
+    const age = ageAt(birth, arrival.value);
+
+    if (age < 15) {
+
+      alert(
+        'Moins de 15 ans : ajouter à la fiche ' +
+        'd’un adulte accompagnant. / Under 15: ' +
+        'add to an accompanying adult’s form.'
+      );
+
+      return false;
+
+    }
+
+    if (s.querySelector('.child') && age < 18) {
+
+      alert(
+        'Un adulte doit accompagner les enfants. ' +
+        '/ Children must be registered with an adult.'
+      );
+
+      return false;
+
+    }
+
+    for (const child of s.querySelectorAll('.child')) {
+
+      const cb =
+        child.querySelector('input[type="date"]').value;
+
+      const ca = ageAt(cb, arrival.value);
+
+      if (ca < 0 || ca >= 15) {
+
+        alert(
+          'Vérifiez la date de naissance de l’enfant. ' +
+          '/ Check the child’s date of birth.'
+        );
+
+        return false;
+
+      }
+
+    }
+
+    if (!s.signed()) {
+
+      alert(
+        'Signature manquante / Missing signature'
+      );
+
+      s.scrollIntoView({
+        behavior: 'smooth'
+      });
+
+      return false;
+
+    }
+
+  }
+
+  return true;
+
+}
+
+/* EXPORT PDF */
+
+form.addEventListener('submit', e => {
+
+  e.preventDefault();
+
+  if (!validate()) return;
+
+  document.querySelectorAll('.printvalue')
+    .forEach(x => x.remove());
+
+  for (const s of guests.children) {
+
+    s.querySelector('.printdates').textContent =
+      'Arrivée / Arrival : ' +
+      formatDate(arrival.value) +
+      ' — Départ / Departure : ' +
+      formatDate(departure.value);
+
+  }
+
+  guests.querySelectorAll('input').forEach(x => {
+
+    const v = document.createElement('span');
+
+    v.className = 'printvalue';
+
+    v.textContent =
+      x.type === 'date'
+        ? formatDate(x.value)
+        : x.value || '—';
+
+    x.after(v);
+
+  });
+
+  window.print();
+
+});
+
+/* EXPORT IMAGE UNIQUE */
+
+document.getElementById('png').onclick = () => {
+
+  if (!validate()) return;
+
+  saveImage();
 
 };
 
-s.querySelector('.clear').onclick=()=>{
+function saveImage() {
 
-ctx.clearRect(0,0,c.width,c.height);
-ink=false;
+  const W = 1000;
+  const M = 48;
+  const all = [...guests.children];
 
-};
+  const out = document.createElement('canvas');
+  const measure = out.getContext('2d');
 
-s.querySelector('.remove').onclick=()=>{
+  function lines(text, size, width) {
 
-s.remove();
-renumber();
+    measure.font = size + 'px Arial';
 
-};
+    const result = [];
+    let line = '';
 
-s.signed=()=>ink;
+    for (const word of String(text).split(/\s+/)) {
 
-renumber();
+      const test = line ? line + ' ' + word : word;
+
+      if (measure.measureText(test).width > width
+          && line) {
+
+        result.push(line);
+        line = word;
+
+      } else {
+
+        line = test;
+
+      }
+
+      while (measure.measureText(line).width > width) {
+
+        let n = line.length;
+
+        while (
+          n > 1 &&
+          measure.measureText(
+            line.slice(0,n)
+          ).width > width
+        ) n--;
+
+        result.push(line.slice(0,n));
+        line = line.slice(n);
+
+      }
+
+    }
+
+    result.push(line);
+
+    return result;
+
+  }
+
+  const pages = all.map((s,i) => {
+
+    let y = 55;
+    const commands = [];
+
+    function text(t,size,color,space=8) {
+
+      const ls = lines(t,size,W-M*2);
+
+      for (const l of ls) {
+
+        commands.push({
+          type: 'text',
+          text: l,
+          size,
+          color,
+          y: y + size
+        });
+
+        y += size * 1.3;
+
+      }
+
+      y += space;
+
+    }
+
+    text(
+      'FICHE INDIVIDUELLE DE POLICE',
+      35,'#174c59'
+    );
+
+    text(
+      'Individual police registration form',
+      23,'#52636d'
+    );
+
+    text(
+      'Antibes — Voyageur / Guest ' +
+      (i+1) + ' / ' + all.length,
+      23,'#52636d',25
+    );
+
+    text(
+      'Arrivée / Arrival : ' +
+      formatDate(arrival.value),
+      25,'#182b39'
+    );
+
+    text(
+      'Départ / Departure : ' +
+      formatDate(departure.value),
+      25,'#182b39',25
+    );
+
+    const labels = [...s.querySelectorAll('label')]
+      .filter(l => l.querySelector('input'));
+
+    for (const l of labels) {
+
+      const input = l.querySelector('input');
+      const child = l.closest('.child');
+
+      if (
+        child &&
+        l === child.querySelector('label')
+      ) {
+
+        y += 15;
+
+        text(
+          'Enfant accompagné / Accompanied child',
+          25,'#174c59',15
+        );
+
+      }
+
+      text(
+        l.firstChild.textContent.trim(),
+        20,'#52636d',3
+      );
+
+      text(
+        input.type === 'date'
+          ? formatDate(input.value)
+          : input.value || '—',
+        27,'#182b39',15
+      );
+
+    }
+
+    text('Signature',24,'#174c59');
+
+    commands.push({
+      type: 'signature',
+      canvas: s.querySelector('canvas'),
+      y
+    });
+
+    y += 195;
+
+    text(notice,17,'#52636d',20);
+
+    return {
+      commands,
+      height: Math.ceil(y + 30)
+    };
+
+  });
+
+  out.width = W;
+
+  out.height = pages.reduce(
+    (total,p) => total + p.height,0
+  );
+
+  const g = out.getContext('2d');
+
+  g.fillStyle = 'white';
+  g.fillRect(0,0,W,out.height);
+
+  let top = 0;
+
+  for (const page of pages) {
+
+    g.fillStyle = '#174c59';
+    g.fillRect(0,top,W,12);
+
+    for (const cmd of page.commands) {
+
+      if (cmd.type === 'text') {
+
+        g.font = cmd.size + 'px Arial';
+        g.fillStyle = cmd.color;
+
+        g.fillText(
+          cmd.text,M,top+cmd.y
+        );
+
+      } else {
+
+        g.strokeStyle = '#c5d2d7';
+
+        g.strokeRect(
+          M,top+cmd.y,600,180
+        );
+
+        g.drawImage(
+          cmd.canvas,M,top+cmd.y,600,180
+        );
+
+      }
+
+    }
+
+    top += page.height;
+
+  }
+
+  status.textContent =
+    'Préparation de l’image / Preparing image…';
+
+  out.toBlob(async blob => {
+
+    if (!blob) {
+
+      status.textContent =
+        'Export impossible / Export failed';
+
+      return;
+
+    }
+
+    const file = new File(
+      [blob],
+      'fiches-police.png',
+      {type:'image/png'}
+    );
+
+    if (
+      navigator.canShare &&
+      navigator.canShare({files:[file]})
+    ) {
+
+      try {
+
+        await navigator.share({
+          files:[file]
+        });
+
+        status.textContent =
+          'Image prête / Image ready';
+
+        return;
+
+      } catch(e) {
+
+        if (e.name === 'AbortError') {
+
+          status.textContent = '';
+          return;
+
+        }
+
+      }
+
+    }
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = file.name;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    status.textContent =
+      'Image prête / Image ready';
+
+    setTimeout(
+      () => URL.revokeObjectURL(url),
+      60000
+    );
+
+  },'image/png');
 
 }
-
-add.onclick=create;
-
-create();
-
-form.addEventListener('submit',e=>{
-
-e.preventDefault();
-
-const a=document.querySelector('#arrival').value;
-const d=document.querySelector('#departure').value;
-
-if(d<a){
-
-alert('Vérifiez les dates / Check dates');
-return;
-
-}
-
-for(const s of guests.children){
-
-if(!s.signed()){
-
-alert('Signature manquante / Missing signature');
-s.scrollIntoView();
-return;
-
-}
-
-s.querySelector('.printdates').textContent=
-'Arrivée / Arrival : '+a+
-' — Départ prévu / Expected departure : '+d;
-
-}
-
-document.querySelectorAll('.printvalue')
-.forEach(x=>x.remove());
-
-guests.querySelectorAll('input').forEach(x=>{
-
-const v=document.createElement('span');
-v.className='printvalue';
-v.textContent=x.value||'—';
-x.after(v);
-
-});
-
-window.print();
-
-});
 
 </script>
 </body>
